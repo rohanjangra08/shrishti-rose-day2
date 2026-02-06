@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shrishti 🌹</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff6f8;
+      color: #3a1f2b;
+      text-align: center;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      max-width: 700px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .rose {
+      font-size: 4rem;
+      margin: 20px 0;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 30px;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .option-btn {
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #c9184a;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .option-btn:hover {
+      background: #a4133c;
+      transform: scale(1.05);
+    }
+
+    .result {
+      display: none;
+      margin-top: 25px;
+      font-size: 1.2rem;
+      font-family: 'Playfair Display', serif;
+      color: #c9184a;
+    }
+
+    footer {
+      padding: 20px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Petals */
+    .petal {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section>
+    <h1>Shrishti</h1>
+    <p>My favorite person in the world.</p>
+    <p>Happy Rose Day 🌹</p>
+  </section>
+
+  <!-- Rose -->
+  <section>
+    <div class="rose">🌹</div>
+    <p>
+      On Rose Day, I give you more than a flower.<br>
+      I give you my heart.
+    </p>
+  </section>
+
+  <!-- Options Section -->
+  <section>
+    <h2>Choose Your Rose</h2>
+    <p>Each one is meant only for you 💖</p>
+
+    <div class="options">
+      <button class="option-btn" onclick="showResult(1)">🌹 A rose for love</button>
+      <button class="option-btn" onclick="showResult(2)">🌹 A rose for care</button>
+      <button class="option-btn" onclick="showResult(3)">🌹 A rose for forever</button>
+    </div>
+
+    <div class="result" id="result"></div>
+  </section>
+
+  <!-- Ending -->
+  <section>
+    <p>
+      Some people come into your life and change everything.<br>
+      You did that to mine.
+    </p>
+
+    <p style="margin-top:20px; font-family:Playfair Display, serif;">
+      Always you. 🌹
+    </p>
+  </section>
+
+  <footer>
+    Made with love, just for you.<br>
+    Rose Day 2026 🌹
+  </footer>
+
+  <script>
+    function showResult(choice) {
+      const result = document.getElementById("result");
+      result.style.display = "block";
+
+      if (choice === 1) {
+        result.innerHTML = "This rose is for the love that feels calm, safe, and beautiful with you 💕";
+      } else if (choice === 2) {
+        result.innerHTML = "This rose is for every time you cared for me, even without saying a word 🤍";
+      } else {
+        result.innerHTML = "This rose is for today, tomorrow, and every forever I want with you 🌹";
+      }
+
+      createPetals();
+    }
+
+    function createPetals() {
+      for (let i = 0; i < 20; i++) {
+        let petal = document.createElement("div");
+        petal.className = "petal";
+        petal.innerText = "🌸";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = 3 + Math.random() * 5 + "s";
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 7000);
+      }
+    }
+  </script>
+
+</body>
+</html>
